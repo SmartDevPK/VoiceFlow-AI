@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bright Smile AI — Doctor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+  </script>
+  <link rel="stylesheet" href="doctor-dashboard.css">
+
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a class="side-logo" href="#overview"><i>⌄</i> Bright Smile<span>AI</span></a>
+      <p class="nav-label">Doctor Portal</p>
+      <nav>
+        <a class="active" href="#overview"><span>◧</span> Overview</a>
+        <a href="#patients"><span>◉</span> Patients</a>
+        <a href="#appointments"><span>◷</span> Appointments</a>
+        <a href="#prescriptions"><span>▣</span> Prescriptions</a>
+        <a href="#messages"><span>✉</span> Messages</a>
+        <a href="#billing"><span>◈</span> Billing</a>
+      </nav>
+      <div class="sidebar-card">
+        <p>Today's Patients</p>
+        <strong id="todayPatientsCount">8</strong>
+        <div class="progress"><span></span></div>
+        <small id="remainingPatients">3 remaining</small>
+      </div>
+      <button class="profile-pill" type="button">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&q=90"
+          alt="Dr. Sarah Williams">
+        <span><strong>Dr. Sarah Williams</strong><small>Dentist</small></span>
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="overview">
+      <header class="dash-head">
+        <div>
+          <p class="eyebrow">Doctor Dashboard</p>
+          <h1>Good morning, Dr. Williams 👩‍⚕️</h1>
+          <p id="todaySummary">You have 8 patients scheduled for today.</p>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" id="notificationButton" type="button">🔔 <span
+              id="notificationCount">4</span></button>
+          <button class="primary-btn" type="button" onclick="openRegisterPatient()">Check-in Patient</button>
+        </div>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="pill">Next patient</p>
+          <h2 id="nextPatientName">Michael Johnson — Dental Cleaning</h2>
+          <p id="nextPatientDetails">10:30 AM • Room 3 • Status: Checked In</p>
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" onclick="viewPatientChart()">View Chart</button>
+            <button class="ghost-btn" type="button" onclick="openAIAssistant()">AI Assistant</button>
+          </div>
+        </div>
+        <div class="hero-insight">
+          <div class="mini-stat"><span>Patients today</span><strong id="totalPatients">8</strong></div>
+          <div class="mini-stat"><span>Completed</span><strong id="completedPatients">3</strong></div>
+          <div class="mini-stat"><span>Pending</span><strong id="pendingPatients">5</strong></div>
+        </div>
+      </section>
+
+      <!-- QUICK ACTIONS -->
+      <section class="quick-actions">
+        <button class="action-card" type="button" onclick="openRegisterPatient()">
+          <span>👤</span><strong>Register Patient</strong><small>Add new patient to the system.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openAIAssistant()">
+          <span>🤖</span><strong>AI Assistant</strong><small>Get help with diagnoses or records.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openPrescriptionWriter()">
+          <span>💊</span><strong>Write Prescription</strong><small>Create and send e-prescriptions.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openReports()">
+          <span>📊</span><strong>View Reports</strong><small>Analytics and patient outcomes.</small>
+        </button>
+      </section>
+
+      <!-- DASHBOARD GRID -->
+      <section class="dashboard-grid">
+        <!-- Profile -->
+        <article class="panel profile-panel">
+          <div class="panel-top">
+            <h2>Doctor Profile</h2>
+            <span class="status-pill online">Online</span>
+          </div>
+          <div class="profile-card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&q=90"
+              alt="Dr. Sarah Williams">
+            <div>
+              <h3>Dr. Sarah Williams</h3>
+              <p>sarah.williams@clinic.com</p>
+              <p>+1 234 567 8900</p>
+            </div>
+          </div>
+          <div class="profile-list">
+            <div><strong>Specialty</strong><span>Dentistry</span></div>
+            <div><strong>License</strong><span>DDS #45678</span></div>
+            <div><strong>Clinic</strong><span>Bright Smile Clinic</span></div>
+            <div><strong>Years</strong><span>12 years</span></div>
+          </div>
+        </article>
+
+        <!-- AI Assistant -->
+        <article class="panel assistant-panel" id="assistant">
+          <div class="panel-top">
+            <h2>AI Clinical Assistant</h2>
+            <span class="status-pill online">Active</span>
+          </div>
+          <div class="chat-bubble" id="assistantBubble">Hello Dr. Williams 👋 I can help you with patient records,
+            diagnoses, treatment plans, or prescription recommendations.</div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="voice-controls">
+            <button class="ghost-btn compact" type="button" id="voiceToggle">🎤 Start voice</button>
+            <span class="voice-status" id="voiceStatus">Tap to speak</span>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ask about patient symptoms, treatments, or medical history"
+              autocomplete="off">
+            <button class="primary-btn compact" type="submit">Send</button>
+          </form>
+        </article>
+
+        <!-- Voice Panel -->
+        <article class="panel voice-panel">
+          <div class="panel-top">
+            <h2>Voice AI Assistant</h2>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="call-card">
+            <div class="metric-row"><strong>Last query</strong><span id="voiceLastCall">Ready</span></div>
+            <div class="metric-row"><strong>Duration</strong><span>Active session</span></div>
+            <div class="metric-row"><strong>Purpose</strong><span>Clinical decision support</span></div>
+            <div class="metric-row"><strong>Summary</strong><span id="voiceSummary">Speak naturally and the AI will
+                assist with clinical information.</span></div>
+          </div>
+        </article>
+
+        <!-- Appointments -->
+        <article class="panel appointments-panel" id="appointments">
+          <div class="panel-top">
+            <h2>Today's Appointments</h2>
+            <span class="status-pill" id="appointmentCount">8 total</span>
+          </div>
+          <div class="upcoming-list" id="appointmentList"></div>
+        </article>
+
+        <!-- Patients -->
+        <article class="panel patients-panel" id="patients">
+          <div class="panel-top">
+            <h2>Current Patients</h2>
+            <span class="status-pill" id="patientCount">5 active</span>
+          </div>
+          <div class="patient-list" id="patientList"></div>
+        </article>
+
+        <!-- Messages -->
+        <article class="panel messages-panel" id="messages">
+          <div class="panel-top">
+            <h2>Messages Center</h2>
+            <span class="status-pill" id="messageCount">4 new</span>
+          </div>
+          <div class="message-list" id="messageList"></div>
+        </article>
+
+        <!-- Billing -->
+        <article class="panel billing-panel" id="billing">
+          <div class="panel-top">
+            <h2>Payments & Billing</h2>
+            <span class="status-pill warning">Due</span>
+          </div>
+          <div class="billing-card">
+            <p class="billing-label">Today's collections</p>
+            <strong id="balanceAmount">$1,240</strong>
+            <p id="visitCount">8 patient visits</p>
+            <button class="primary-btn compact" id="payNowBtn" type="button">View Details</button>
+          </div>
+        </article>
+
+        <!-- History -->
+        <article class="panel history-panel">
+          <div class="panel-top">
+            <h2>Recent Activity</h2>
+            <span class="status-pill">Today</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </article>
+
+        <!-- Notifications -->
+        <article class="panel notifications-panel">
+          <div class="panel-top">
+            <h2>Notifications</h2>
+            <span class="status-pill danger" id="urgentCount">4 urgent</span>
+          </div>
+          <div class="notification-list" id="notificationList"></div>
+        </article>
+
+        <!-- Prescriptions -->
+        <article class="panel prescriptions-panel" id="prescriptions">
+          <div class="panel-top">
+            <h2>Recent Prescriptions</h2>
+            <span class="status-pill" id="prescriptionCount">6 today</span>
+          </div>
+          <div class="prescription-list" id="prescriptionList"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Register Patient Modal -->
+  <div class="modal-overlay" id="registerPatientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👤 Register New Patient</h2>
+        <button class="modal-close" onclick="closeModal('registerPatientModal')">&times;</button>
+      </div>
+      <form id="registerPatientForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="patientName" placeholder="Enter patient's full name" required>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="patientAge" placeholder="Enter age" required>
+        </div>
+        <div class="form-group">
+          <label>Condition</label>
+          <input type="text" id="patientCondition" placeholder="Primary condition/diagnosis" required>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="patientStatus">
+            <option value="Waiting">Waiting</option>
+            <option value="Checked In">Checked In</option>
+            <option value="Scheduled">Scheduled</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="ghost-btn" onclick="closeModal('registerPatientModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Register Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Prescription Writer Modal -->
+  <div class="modal-overlay" id="prescriptionModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>💊 Write Prescription</h2>
+        <button class="modal-close" onclick="closeModal('prescriptionModal')">&times;</button>
+      </div>
+      <form id="prescriptionForm">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" id="prescriptionPatient" placeholder="Patient name" required>
+        </div>
+        <div class="form-group">
+          <label>Medication</label>
+          <input type="text" id="prescriptionMedication" placeholder="Medication name" required>
+        </div>
+        <div class="form-group">
+          <label>Dosage</label>
+          <input type="text" id="prescriptionDosage" placeholder="e.g., 500mg, 3× daily" required>
+        </div>
+        <div class="form-group">
+          <label>Instructions</label>
+          <textarea id="prescriptionInstructions" placeholder="Additional instructions for the patient"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="ghost-btn" onclick="closeModal('prescriptionModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Send Prescription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reports Modal -->
+  <div class="modal-overlay" id="reportsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📊 Practice Reports</h2>
+        <button class="modal-close" onclick="closeModal('reportsModal')">&times;</button>
+      </div>
+      <div id="reportsContent">
+        <div class="report-panel">
+          <h4>📈 Patient Statistics</h4>
+          <div class="report-stat"><span>Total Patients Today</span><strong id="reportTotalPatients">8</strong></div>
+          <div class="report-stat"><span>Completed Visits</span><strong id="reportCompleted">3</strong></div>
+          <div class="report-stat"><span>Pending Visits</span><strong id="reportPending">5</strong></div>
+          <div class="report-stat"><span>New Registrations</span><strong id="reportNewRegistrations">2</strong></div>
+        </div>
+        <div class="report-panel" style="margin-top: 16px;">
+          <h4>💰 Financial Summary</h4>
+          <div class="report-stat"><span>Today's Revenue</span><strong id="reportRevenue">$1,240</strong></div>
+          <div class="report-stat"><span>Average per Patient</span><strong id="reportAvg">$155</strong></div>
+          <div class="report-stat"><span>Prescriptions Issued</span><strong id="reportPrescriptions">6</strong></div>
+        </div>
+        <div class="report-panel" style="margin-top: 16px;">
+          <h4>📋 Prescription Summary</h4>
+          <div id="reportPrescriptionList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Modal -->
+  <div class="modal-overlay" id="aiAssistantModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🤖 AI Clinical Assistant</h2>
+        <button class="modal-close" onclick="closeModal('aiAssistantModal')">&times;</button>
+      </div>
+      <div style="margin-bottom: 16px;">
+        <p style="color: var(--muted);">Ask me anything about patient symptoms, diagnoses, treatments, or prescriptions.
+        </p>
+      </div>
+      <div
+        style="max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fbff; margin-bottom: 12px;"
+        id="aiModalMessages">
+        <div style="padding: 8px 12px; background: #e6f0ff; border-radius: 12px; margin-bottom: 8px;">
+          Hello Dr. Williams! How can I assist you with clinical decisions today?
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <input type="text" id="aiModalInput" placeholder="Ask a clinical question..."
+          style="flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; font: inherit;">
+        <button class="primary-btn" onclick="askAIModal()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+</body>
+<script src="doctor-dashboard.js"></script>
+
+</html>

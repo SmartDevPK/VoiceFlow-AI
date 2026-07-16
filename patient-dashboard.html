@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bright Smile AI — Patient Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+  </script>
+  <link rel="stylesheet" href="patient-dashboard.css">
+
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="side-logo" href="#overview"><i>⌄</i> Bright Smile<span>AI</span></a>
+      <p class="nav-label">Patient Portal</p>
+      <nav>
+        <a class="active" href="#overview"><span>◧</span> Overview</a>
+        <a href="#assistant"><span>◉</span> AI Assistant</a>
+        <a href="#appointments"><span>◷</span> Appointments</a>
+        <a href="#records"><span>▣</span> Records</a>
+        <a href="#messages"><span>✉</span> Messages</a>
+        <a href="#billing"><span>◈</span> Billing</a>
+      </nav>
+      <div class="sidebar-card">
+        <p>Profile Completion</p>
+        <strong>90%</strong>
+        <div class="progress"><span></span></div>
+        <small>Updated today</small>
+      </div>
+      <button class="profile-pill" type="button">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=90"
+          alt="Emmanuel Michael">
+        <span><strong>Emmanuel Michael</strong><small>Patient</small></span>
+      </button>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="dash-head">
+        <div>
+          <p class="eyebrow">Patient Dashboard</p>
+          <h1>Welcome back, Emmanuel 👋</h1>
+          <p>Your care journey is organized and ready for today.</p>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" id="notificationButton" type="button">🔔 <span>3</span></button>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="pill">Next appointment</p>
+          <h2 id="appointmentHeadline">Dental cleaning with Dr. Sarah Williams</h2>
+          <p id="appointmentMeta">August 5, 2026 • 10:30 AM • Status: Confirmed</p>
+          <div class="hero-actions">
+            <button class="ghost-btn" type="button" data-action="chat">Chat with AI</button>
+          </div>
+        </div>
+        <div class="hero-insight">
+          <div class="mini-stat"><span>AI Assistant</span><strong id="assistantStatusHero">Online</strong></div>
+          <div class="mini-stat"><span>Last call</span><strong id="lastCallLabel">Ready</strong></div>
+          <div class="mini-stat"><span>Saved chats</span><strong id="savedChatsLabel">0</strong></div>
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <button class="action-card" type="button" data-action="chat">
+          <span>🤖</span><strong>Chat AI Receptionist</strong><small>Ask about services or treatment options.</small>
+        </button>
+        <button class="action-card" type="button" data-action="records">
+          <span>🧾</span><strong>View Records</strong><small>Open lab results, X-rays, and plans.</small>
+        </button>
+        <button class="action-card" type="button" data-action="contact">
+          <span>☎</span><strong>Contact Clinic</strong><small>Start a human callback anytime.</small>
+        </button>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel profile-panel">
+          <div class="panel-top">
+            <h2>Patient Profile</h2>
+            <span class="status-pill">Active</span>
+          </div>
+          <div class="profile-card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=90"
+              alt="Emmanuel Michael">
+            <div>
+              <h3>Emmanuel Michael</h3>
+              <p>emmanuel@email.com</p>
+              <p>+234 813 234 5678</p>
+            </div>
+          </div>
+          <div class="profile-list">
+            <div><strong>DOB</strong><span>March 14, 1991</span></div>
+            <div><strong>Gender</strong><span>Male</span></div>
+            <div><strong>Address</strong><span>Lagos, Nigeria</span></div>
+            <div><strong>Emergency</strong><span>Aisha Michael</span></div>
+          </div>
+        </article>
+
+        <article class="panel assistant-panel" id="assistant">
+          <div class="panel-top">
+            <h2>AI Receptionist Chat Assistant</h2>
+            <span class="status-pill online" id="assistantStatus">Online</span>
+          </div>
+          <div class="chat-bubble" id="assistantBubble">Hello Emmanuel 👋 I can help you book, reschedule, or answer
+            questions about your treatment.</div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="voice-controls">
+            <button class="ghost-btn compact" type="button" id="voiceToggle">🎤 Start voice</button>
+            <span class="voice-status" id="voiceStatus">Tap to speak</span>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ask about your visit, pricing, or clinic hours"
+              autocomplete="off">
+            <button class="primary-btn compact" type="submit">Send</button>
+          </form>
+        </article>
+
+        <article class="panel voice-panel">
+          <div class="panel-top">
+            <h2>Voice AI Receptionist</h2>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="call-card">
+            <div class="metric-row"><strong>Last call</strong><span id="voiceLastCall">Ready</span></div>
+            <div class="metric-row"><strong>Duration</strong><span>Live conversation</span></div>
+            <div class="metric-row"><strong>Reason</strong><span>Appointment booking</span></div>
+            <div class="metric-row"><strong>Summary</strong><span id="voiceSummary">Speak naturally and the AI will
+                answer and save your request.</span></div>
+          </div>
+        </article>
+
+        <article class="panel appointments-panel" id="appointments">
+          <div class="panel-top">
+            <h2>My Appointments</h2>
+            <span class="status-pill">Upcoming</span>
+          </div>
+          <p style="font-size: 14px; color: #666; margin-bottom: 16px;">To book or reschedule an appointment, chat with
+            the AI Receptionist.</p>
+          <div class="upcoming-list" id="appointmentList"></div>
+        </article>
+
+        <article class="panel records-panel" id="records">
+          <div class="panel-top">
+            <h2>Medical Records & Results</h2>
+            <span class="status-pill">3 files</span>
+          </div>
+          <div class="document-list">
+            <div class="document-item">
+              <div><strong>🦷 Dental X-Ray</strong>
+                <p>Uploaded July 10</p>
+              </div>
+              <div class="doc-actions">
+                <button class="ghost-btn compact" type="button" data-doc-type="xray" data-pdf-download>📥 Download
+                  PDF</button>
+                <button class="ghost-btn compact" type="button" data-doc-type="xray" data-pdf-print>🖨️ Print</button>
+              </div>
+            </div>
+            <div class="document-item">
+              <div><strong>📄 Treatment Plan</strong>
+                <p>Uploaded July 12</p>
+              </div>
+              <div class="doc-actions">
+                <button class="ghost-btn compact" type="button" data-doc-type="plan" data-pdf-download>📥 Download
+                  PDF</button>
+                <button class="ghost-btn compact" type="button" data-doc-type="plan" data-pdf-print>🖨️ Print</button>
+              </div>
+            </div>
+            <div class="document-item">
+              <div><strong>💊 Prescription</strong>
+                <p>Uploaded July 15</p>
+              </div>
+              <div class="doc-actions">
+                <button class="ghost-btn compact" type="button" data-doc-type="prescription" data-pdf-download>📥
+                  Download PDF</button>
+                <button class="ghost-btn compact" type="button" data-doc-type="prescription" data-pdf-print>🖨️
+                  Print</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRESCRIPTION HORIZONTAL BAR -->
+          <div class="prescription-bar" id="prescriptionBar">
+            <div class="med-info">
+              <span class="med-tag">💊 Amoxicillin <span>500 mg · 3× daily</span></span>
+              <span class="med-tag">💊 Ibuprofen <span>400 mg · as needed</span></span>
+              <span class="med-tag">🧴 Chlorhexidine <span>0.12% · rinse 2× daily</span></span>
+            </div>
+            <div class="pharmacy-note">
+              <strong>📋 Pharmacy:</strong> Dispense 21 capsules Amoxicillin, 10 tablets Ibuprofen, 1 bottle mouthwash
+            </div>
+            <div class="doc-actions">
+              <button class="ghost-btn compact" type="button" data-doc-type="prescription" data-pdf-download>📥
+                PDF</button>
+              <button class="ghost-btn compact" type="button" data-doc-type="prescription" data-pdf-print>🖨️
+                Print</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel messages-panel" id="messages">
+          <div class="panel-top">
+            <h2>Messages Center</h2>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="message-list" id="messageList"></div>
+        </article>
+
+        <article class="panel billing-panel" id="billing">
+          <div class="panel-top">
+            <h2>Payments & Billing</h2>
+            <span class="status-pill warning">Due</span>
+          </div>
+          <div class="billing-card">
+            <p class="billing-label">Outstanding balance</p>
+            <strong id="balanceAmount">$120</strong>
+            <p>Dental cleaning</p>
+            <button class="primary-btn compact" id="payNowBtn" type="button">Pay now</button>
+          </div>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="panel-top">
+            <h2>Treatment History</h2>
+            <span class="status-pill">Completed</span>
+          </div>
+          <div class="history-list">
+            <div class="history-item">
+              <div><strong>July 2026</strong>
+                <p>Dental Cleaning</p>
+              </div><span>Completed</span>
+            </div>
+            <div class="history-item">
+              <div><strong>March 2026</strong>
+                <p>Tooth Filling</p>
+              </div><span>Completed</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel notifications-panel">
+          <div class="panel-top">
+            <h2>Notifications Center</h2>
+            <span class="status-pill">3 new</span>
+          </div>
+          <div class="notification-list" id="notificationList"></div>
+        </article>
+
+        <article class="panel admin-panel" id="admin" style="display: none; border: 2px solid #ffa500;">
+          <div class="panel-top">
+            <h2>👨‍💼 Staff Admin Panel</h2>
+            <button class="ghost-btn compact" id="adminLogout" type="button">Logout</button>
+          </div>
+          <div id="adminContent">
+            <h3>Pending Appointments</h3>
+            <div id="adminAppointmentList"></div>
+          </div>
+        </article>
+
+        <article class="panel contact-panel" id="contact-panel" style="display: none;">
+          <div class="panel-top">
+            <h2>Contact Clinic</h2>
+            <button class="ghost-btn compact" id="contactClose" type="button">Close</button>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <label>Name<input type="text" name="name" required placeholder="Your name"></label>
+            <label>Email<input type="email" name="email" required placeholder="your@email.com"></label>
+            <label>Phone<input type="tel" name="phone" placeholder="+234 xxx xxx xxxx"></label>
+            <label>Subject<input type="text" name="subject" required placeholder="What is this about?"></label>
+            <label>Message<textarea name="message" required placeholder="Tell us how we can help..."
+                rows="5"></textarea></label>
+            <button class="primary-btn compact" type="submit">Send to Clinic</button>
+          </form>
+          <div class="contact-message" id="contactMessage"></div>
+        </article>
+      </section>
+      <button id="adminToggle" type="button">👨‍💼 Staff</button>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="patient-dashboard.js"></script>
+</body>
+
+</html>

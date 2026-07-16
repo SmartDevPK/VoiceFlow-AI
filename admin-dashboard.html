@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bright Smile AI — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+  </script>
+  <link rel="stylesheet" href="admin-dashboard.css">
+
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a class="side-logo" href="#overview"><i>⌄</i> Bright Smile<span>AI</span></a>
+      <p class="nav-label">Admin Portal</p>
+      <nav>
+        <a class="active" href="#overview"><span>◧</span> Overview</a>
+        <a href="#patients"><span>◉</span> Patients</a>
+        <a href="#doctors"><span>◷</span> Doctors</a>
+        <a href="#appointments"><span>▣</span> Appointments</a>
+        <a href="#revenue"><span>◈</span> Revenue</a>
+        <a href="#messages"><span>✉</span> Messages</a>
+        <a href="#settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-card">
+        <p>Clinic Performance</p>
+        <strong id="clinicRating">94%</strong>
+        <div class="progress"><span></span></div>
+        <small>↑ 4% from last month</small>
+      </div>
+      <button class="profile-pill" type="button">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=90"
+          alt="Admin">
+        <span><strong>Admin User</strong><small>Clinic Manager</small></span>
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="overview">
+      <header class="dash-head">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Clinic Overview 📊</h1>
+          <p id="todaySummary">Real-time analytics across all departments.</p>
+        </div>
+        <div class="head-actions">
+          <button class="icon-btn" id="notificationButton" type="button">🔔 <span
+              id="notificationCount">6</span></button>
+          <button class="primary-btn" type="button" onclick="generateReport()">📥 Export Report</button>
+        </div>
+      </header>
+
+      <!-- STATS GRID -->
+      <section class="stats-grid">
+        <div class="stat-card" onclick="openModal('patientsModal')">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="totalPatients">128</div>
+          <div class="stat-label">Total Patients</div>
+          <span class="stat-change positive">↑ 12% this month</span>
+        </div>
+        <div class="stat-card" onclick="openModal('doctorsModal')">
+          <div class="stat-icon">👩‍⚕️</div>
+          <div class="stat-value" id="totalDoctors">8</div>
+          <div class="stat-label">Active Doctors</div>
+          <span class="stat-change positive">↑ 2 new this month</span>
+        </div>
+        <div class="stat-card" onclick="openModal('appointmentsModal')">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="totalAppointments">342</div>
+          <div class="stat-label">Appointments This Month</div>
+          <span class="stat-change positive">↑ 8% from last month</span>
+        </div>
+        <div class="stat-card" onclick="openModal('revenueModal')">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value" id="totalRevenue">$45,280</div>
+          <div class="stat-label">Monthly Revenue</div>
+          <span class="stat-change positive">↑ 15% from last month</span>
+        </div>
+      </section>
+
+      <!-- QUICK ACTIONS -->
+      <section class="quick-actions">
+        <button class="action-card" type="button" onclick="openModal('patientsModal')">
+          <span>👤</span><strong>Manage Patients</strong><small>View and edit patient records.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openModal('doctorsModal')">
+          <span>👩‍⚕️</span><strong>Manage Doctors</strong><small>Add or modify doctor profiles.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openModal('appointmentsModal')">
+          <span>📅</span><strong>Schedule Appointments</strong><small>Manage the clinic schedule.</small>
+        </button>
+        <button class="action-card" type="button" onclick="openModal('revenueModal')">
+          <span>📊</span><strong>Financial Reports</strong><small>View revenue and billing analytics.</small>
+        </button>
+      </section>
+
+      <!-- DASHBOARD GRID -->
+      <section class="dashboard-grid">
+        <!-- Overview Chart -->
+        <article class="panel chart-panel">
+          <div class="panel-top">
+            <h2>📈 Weekly Activity</h2>
+            <span class="status-pill">Last 7 days</span>
+          </div>
+          <div class="chart-container" id="weeklyChart">
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 80px;" data-value="80"></div>
+              <span class="chart-label">Mon</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 100px;" data-value="100"></div>
+              <span class="chart-label">Tue</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 70px;" data-value="70"></div>
+              <span class="chart-label">Wed</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 120px;" data-value="120"></div>
+              <span class="chart-label">Thu</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 90px;" data-value="90"></div>
+              <span class="chart-label">Fri</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 60px;" data-value="60"></div>
+              <span class="chart-label">Sat</span>
+            </div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar patients-bar" style="height: 40px;" data-value="40"></div>
+              <span class="chart-label">Sun</span>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 20px; margin-top: 12px; font-size: .8rem;">
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #4cc9f0, #2f7cf6);"></span>
+              Patients</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #32b7a5, #2b8b55);"></span>
+              Appointments</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #ffb94d, #f59a00);"></span>
+              Revenue ($)</span>
+          </div>
+        </article>
+
+        <!-- Overview Stats -->
+        <article class="panel overview-panel">
+          <div class="panel-top">
+            <h2>📊 Key Metrics</h2>
+            <span class="status-pill">Live</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="padding: 12px; background: #f8fbff; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="color: var(--muted); font-size: .8rem;">Patient Satisfaction</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--success);">94%</div>
+              <div style="font-size: .8rem; color: var(--success);">↑ 3% this month</div>
+            </div>
+            <div style="padding: 12px; background: #f8fbff; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="color: var(--muted); font-size: .8rem;">Appointment Fill Rate</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">87%</div>
+              <div style="font-size: .8rem; color: var(--primary);">↑ 5% this month</div>
+            </div>
+            <div style="padding: 12px; background: #f8fbff; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="color: var(--muted); font-size: .8rem;">Average Wait Time</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--warning);">12 min</div>
+              <div style="font-size: .8rem; color: var(--success);">↓ 2 min improvement</div>
+            </div>
+            <div style="padding: 12px; background: #f8fbff; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="color: var(--muted); font-size: .8rem;">No-Show Rate</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: var(--danger);">8%</div>
+              <div style="font-size: .8rem; color: var(--danger);">↑ 1% from last month</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Patients -->
+        <article class="panel patients-panel" id="patients">
+          <div class="panel-top">
+            <h2>👥 Recent Patients</h2>
+            <span class="status-pill" id="patientCount">5 active</span>
+          </div>
+          <div class="admin-list" id="recentPatientsList"></div>
+        </article>
+
+        <!-- Doctors -->
+        <article class="panel doctors-panel" id="doctors">
+          <div class="panel-top">
+            <h2>👩‍⚕️ Active Doctors</h2>
+            <span class="status-pill" id="doctorCount">4</span>
+          </div>
+          <div class="admin-list" id="doctorsList"></div>
+        </article>
+
+        <!-- Appointments -->
+        <article class="panel appointments-panel" id="appointments">
+          <div class="panel-top">
+            <h2>📅 Recent Appointments</h2>
+            <span class="status-pill" id="appointmentCount">6 today</span>
+          </div>
+          <div class="admin-list" id="recentAppointmentsList"></div>
+        </article>
+
+        <!-- Messages Panel -->
+        <article class="panel messages-panel" id="messages">
+          <div class="panel-top">
+            <h2>✉️ Patient Messages</h2>
+            <span class="status-pill unread" id="unreadCount">3 unread</span>
+          </div>
+          <div id="messagesList"></div>
+        </article>
+
+        <!-- Revenue Breakdown -->
+        <article class="panel revenue-panel" id="revenue">
+          <div class="panel-top">
+            <h2>💰 Revenue Breakdown</h2>
+            <span class="status-pill">This Month</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span style="color: var(--muted);">Total Revenue</span>
+            <strong style="font-size: 1.4rem;" id="revenueTotal">$45,280</strong>
+          </div>
+          <div class="revenue-breakdown">
+            <div class="revenue-item"><span class="label">Consultations</span><span class="value"
+                id="revenueConsultations">$18,500</span></div>
+            <div class="revenue-item"><span class="label">Procedures</span><span class="value"
+                id="revenueProcedures">$22,300</span></div>
+            <div class="revenue-item"><span class="label">Prescriptions</span><span class="value"
+                id="revenuePrescriptions">$4,480</span></div>
+            <div class="revenue-item"><span class="label">Other Services</span><span class="value"
+                id="revenueOther">$0</span></div>
+          </div>
+        </article>
+
+        <!-- Recent Activity -->
+        <article class="panel activity-panel">
+          <div class="panel-top">
+            <h2>🔄 Recent Activity</h2>
+            <span class="status-pill">Live Feed</span>
+          </div>
+          <div class="admin-list" id="activityList"></div>
+        </article>
+
+        <!-- Settings Panel -->
+        <article class="panel settings-panel" id="settings">
+          <div class="panel-top">
+            <h2>⚙️ Clinic Settings</h2>
+            <span class="status-pill">Configure</span>
+          </div>
+
+          <div class="settings-section">
+            <h3>🏥 General Settings</h3>
+            <div class="settings-row">
+              <div>
+                <div class="label">Clinic Name</div>
+                <div class="description">Bright Smile AI Dental Clinic</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Clinic Name')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Clinic Address</div>
+                <div class="description">123 Healthcare Ave, Medical District</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Clinic Address')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Phone Number</div>
+                <div class="description">+1 (555) 123-4567</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Phone Number')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Email Address</div>
+                <div class="description">clinic@brightsmile.ai</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Email Address')">Edit</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>⏰ Clinic Hours</h3>
+            <div class="settings-row">
+              <div>
+                <div class="label">Monday - Friday</div>
+                <div class="description">8:00 AM - 6:00 PM</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Weekday Hours')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Saturday</div>
+                <div class="description">9:00 AM - 2:00 PM</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Saturday Hours')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Sunday</div>
+                <div class="description">Closed</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Sunday Hours')">Edit</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>🔔 Notifications & Preferences</h3>
+            <div class="settings-row">
+              <div>
+                <div class="label">Email Notifications</div>
+                <div class="description">Receive email alerts for appointments</div>
+              </div>
+              <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">SMS Reminders</div>
+                <div class="description">Send text reminders to patients</div>
+              </div>
+              <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">AI Assistant</div>
+                <div class="description">Enable AI-powered clinical assistance</div>
+              </div>
+              <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Auto-Confirm Appointments</div>
+                <div class="description">Automatically confirm appointments</div>
+              </div>
+              <div class="toggle-switch" onclick="toggleSwitch(this)">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>💳 Billing & Payments</h3>
+            <div class="settings-row">
+              <div>
+                <div class="label">Consultation Fee</div>
+                <div class="description">$150 per consultation</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Consultation Fee')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Cleaning Fee</div>
+                <div class="description">$250 per cleaning</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Cleaning Fee')">Edit</button>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="label">Insurance Accepted</div>
+                <div class="description">BlueCross, Aetna, Cigna, UnitedHealth</div>
+              </div>
+              <button class="ghost-btn compact" onclick="editSetting('Insurance Accepted')">Edit</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 12px; justify-content: flex-end;">
+            <button class="ghost-btn" onclick="resetSettings()">Reset Defaults</button>
+            <button class="primary-btn" onclick="saveSettings()">Save All Settings</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Patients Modal -->
+  <div class="modal-overlay" id="patientsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👥 All Patients</h2>
+        <button class="modal-close" onclick="closeModal('patientsModal')">&times;</button>
+      </div>
+      <div id="allPatientsList"></div>
+    </div>
+  </div>
+
+  <!-- Doctors Modal -->
+  <div class="modal-overlay" id="doctorsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👩‍⚕️ All Doctors</h2>
+        <button class="modal-close" onclick="closeModal('doctorsModal')">&times;</button>
+      </div>
+      <div id="allDoctorsList"></div>
+    </div>
+  </div>
+
+  <!-- Appointments Modal -->
+  <div class="modal-overlay" id="appointmentsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📅 All Appointments</h2>
+        <button class="modal-close" onclick="closeModal('appointmentsModal')">&times;</button>
+      </div>
+      <div id="allAppointmentsList"></div>
+    </div>
+  </div>
+
+  <!-- Revenue Modal -->
+  <div class="modal-overlay" id="revenueModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>💰 Revenue Details</h2>
+        <button class="modal-close" onclick="closeModal('revenueModal')">&times;</button>
+      </div>
+      <div id="revenueDetail"></div>
+    </div>
+  </div>
+
+  <!-- Message Detail Modal -->
+  <div class="modal-overlay" id="messageDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="messageDetailTitle">✉️ Message Details</h2>
+        <button class="modal-close" onclick="closeModal('messageDetailModal')">&times;</button>
+      </div>
+      <div class="message-detail" id="messageDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Settings Edit Modal -->
+  <div class="modal-overlay" id="settingsEditModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsEditTitle">✏️ Edit Setting</h2>
+        <button class="modal-close" onclick="closeModal('settingsEditModal')">&times;</button>
+      </div>
+      <div style="padding: 12px 0;">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label style="display: block; margin-bottom: 6px; font-weight: 600; color: var(--muted);">Setting
+            Value</label>
+          <input type="text" id="settingsEditInput"
+            style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; font: inherit;">
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button class="ghost-btn" onclick="closeModal('settingsEditModal')">Cancel</button>
+          <button class="primary-btn" onclick="saveEditedSetting()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>

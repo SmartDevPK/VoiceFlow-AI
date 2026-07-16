@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voicet AI — Voice receptionists for every business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ----- ROOT & RESET ----- */
+    :root {
+      --ink: #1c1d23;
+      --muted: #696b77;
+      --violet: #6948f7;
+      --violet2: #8e63ff;
+      --pale: #f6f7ff;
+      --line: #e8e9f2;
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Manrope", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 400 15px/1.5 var(--sans);
+    }
+
+    /* ----- ANIMATION SYSTEM ----- */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 28px #c245ff;
+      }
+
+      50% {
+        box-shadow: 0 0 44px #c245ffb0;
+      }
+    }
+
+    @keyframes pulseGlowViolet {
+
+      0%,
+      100% {
+        box-shadow: 0 0 25px #9267f5;
+      }
+
+      50% {
+        box-shadow: 0 0 40px #9267f5b0;
+      }
+    }
+
+    @keyframes barBounce {
+
+      0%,
+      100% {
+        transform: scaleY(.4);
+      }
+
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(.92) translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(.94);
+      transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .reveal-scale.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-load {
+      opacity: 0;
+      animation: fadeUp .8s cubic-bezier(.16, 1, .3, 1) forwards;
+      animation-delay: var(--d, 0s);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+
+      .reveal,
+      .reveal-scale {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* ----- TOPBAR ----- */
+    .topbar {
+      height: 82px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      transition: box-shadow .3s ease, height .3s ease;
+    }
+
+    .topbar.scrolled {
+      height: 68px;
+      box-shadow: 0 8px 26px #1c1d2310;
+    }
+
+    .topbar.scrolled .shell {
+      height: 68px;
+    }
+
+    .logo span {
+      transition: transform .5s ease;
+    }
+
+    .logo:hover span {
+      transform: rotate(360deg);
+    }
+
+    .topbar .shell {
+      height: 82px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8d6bff, #3e35e2);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      transform: rotate(180deg);
+    }
+
+    .logo b {
+      color: #7653fa;
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+      margin: auto;
+    }
+
+    .links a {
+      padding: 8px 16px;
+      border-radius: 99px;
+      color: #686976;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .links a:hover {
+      background: #f5f5ff;
+    }
+
+    .links a.active {
+      background: linear-gradient(135deg, #8d6bff, #4c3cef);
+      color: #fff;
+    }
+
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .login {
+      border: 0;
+      background: transparent;
+      color: #262630;
+      font-size: 13px;
+    }
+
+    .dark,
+    .white,
+    .primary,
+    .watch {
+      border: 0;
+      border-radius: 99px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease, background .25s ease;
+    }
+
+    .dark:active,
+    .white:active,
+    .primary:active,
+    .watch:active {
+      transform: scale(.96);
+    }
+
+    .dark {
+      background: #202022;
+      color: #fff;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(135deg, #875dff, #573df0);
+      color: #fff;
+      box-shadow: 0 8px 22px #5e40ef44;
+    }
+
+    .primary:hover,
+    .dark:hover,
+    .white:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary i {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #fff;
+      color: #6546f3;
+      font-size: 15px;
+      font-style: normal;
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 22px;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 95px 0 80px;
+      background: radial-gradient(ellipse at 52% 60%, #d5e1ff 0, transparent 34%),
+        linear-gradient(165deg, #fff 20%, #f4f7ff 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 25%;
+      left: 42%;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: #e5d9ff;
+      filter: blur(85px);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .pill,
+    .eyebrow {
+      color: #666573;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 5px 11px;
+      border: 1px solid #eaebf1;
+      border-radius: 99px;
+      background: #fff;
+    }
+
+    .hero h1,
+    .industries h2,
+    .how h2,
+    .pricing h2,
+    .contact h2 {
+      margin: 17px 0;
+      font: 800 clamp(2.9rem, 5.1vw, 5.15rem)/1.04 var(--display);
+      letter-spacing: -.065em;
+    }
+
+    .hero h1 span,
+    .industries h2 span,
+    .contact h2 span {
+      color: var(--violet);
+    }
+
+    .hero-copy>p:not(.pill) {
+      max-width: 530px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 31px 0 22px;
+    }
+
+    .watch {
+      background: #fff;
+      color: #30313a;
+      box-shadow: 0 5px 15px #37436a14;
+    }
+
+    .proof {
+      color: #797a88;
+      font-size: 11px;
+    }
+
+    .proof span {
+      margin-right: 5px;
+      color: #f4b731;
+    }
+
+    .hero-art {
+      position: relative;
+      height: 530px;
+    }
+
+    .photo-tag {
+      position: absolute;
+      z-index: 3;
+      top: 22px;
+      right: 5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid #ffffff75;
+      border-radius: 99px;
+      background: #ffffffdf;
+      box-shadow: 0 8px 24px #2733531c;
+      color: #30313d;
+      font-size: 10px;
+      font-weight: 700;
+      backdrop-filter: blur(7px);
+    }
+
+    .presence-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3cc998;
+      box-shadow: 0 0 0 3px #3cc99829;
+    }
+
+    .phone {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 3px;
+      width: 280px;
+      height: 505px;
+      overflow: hidden;
+      border: 7px solid #171719;
+      border-radius: 42px;
+      background: #1f1f23;
+      box-shadow: 0 30px 45px #293a7f35;
+      transform: translateX(-50%) rotate(-3deg);
+    }
+
+    .phone>img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.7) saturate(.8);
+    }
+
+    .notch {
+      position: absolute;
+      z-index: 2;
+      top: 8px;
+      left: 50%;
+      width: 106px;
+      height: 21px;
+      border-radius: 20px;
+      background: #151518;
+      transform: translateX(-50%);
+    }
+
+    .orb {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 125px;
+      width: 100px;
+      height: 100px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #efffff 0 4%, #71e9ff 19%, #7875ff 39%, #d718ff 61%, #ff9774 78%, #4741fd 100%);
+      box-shadow: 0 0 28px #c245ff;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 32px;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    .phone-copy {
+      position: absolute;
+      z-index: 2;
+      bottom: 21px;
+      left: 21px;
+      right: 21px;
+      color: #fff;
+    }
+
+    .phone-copy small {
+      font-size: 8px;
+      letter-spacing: .1em;
+      opacity: .8;
+    }
+
+    .phone-copy strong {
+      display: block;
+      margin: 6px 0 14px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .audio {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .audio i {
+      width: 3px;
+      border-radius: 5px;
+      background: #fff;
+      transform-origin: bottom;
+      animation: barBounce 1.1s ease-in-out infinite;
+    }
+
+    .audio i:nth-child(1) {
+      height: 6px;
+      animation-delay: -1.0s;
+    }
+
+    .audio i:nth-child(2) {
+      height: 16px;
+      animation-delay: -0.9s;
+    }
+
+    .audio i:nth-child(3) {
+      height: 11px;
+      animation-delay: -0.8s;
+    }
+
+    .audio i:nth-child(4) {
+      height: 24px;
+      animation-delay: -0.7s;
+    }
+
+    .audio i:nth-child(5) {
+      height: 18px;
+      animation-delay: -0.6s;
+    }
+
+    .audio i:nth-child(6) {
+      height: 29px;
+      animation-delay: -0.5s;
+    }
+
+    .audio i:nth-child(7) {
+      height: 15px;
+      animation-delay: -0.4s;
+    }
+
+    .audio i:nth-child(8) {
+      height: 21px;
+      animation-delay: -0.3s;
+    }
+
+    .audio i:nth-child(9) {
+      height: 10px;
+      animation-delay: -0.2s;
+    }
+
+    .audio i:nth-child(10) {
+      height: 18px;
+      animation-delay: -0.1s;
+    }
+
+    .audio i:nth-child(11) {
+      height: 7px;
+      animation-delay: 0s;
+    }
+
+    .audio i:nth-child(12) {
+      height: 14px;
+      animation-delay: -0.55s;
+    }
+
+    .bubble {
+      position: absolute;
+      z-index: 2;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: #e9ddff;
+      color: #4f427e;
+      box-shadow: 0 8px 18px #5b58a526;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 160px;
+    }
+
+    .bubble.left {
+      left: 0;
+      top: 163px;
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    .bubble.right {
+      right: -2px;
+      top: 273px;
+      animation: floatY 5.2s ease-in-out infinite .4s;
+    }
+
+    .bubble.lower {
+      right: 13px;
+      bottom: 71px;
+      background: #d8ffe9;
+      color: #278365;
+      animation: floatY 4.8s ease-in-out infinite .8s;
+    }
+
+    .photo-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1013250d 22%, #0c0d1fd4 100%);
+    }
+
+    /* ----- METRICS ----- */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 31px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metrics div {
+      display: grid;
+      gap: 3px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .metrics div:last-child {
+      border: 0;
+    }
+
+    .metrics b {
+      font: 800 21px var(--display);
+    }
+
+    .metrics span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* ----- INDUSTRIES ----- */
+    .industries {
+      padding: 110px 0;
+      background: #fff;
+      text-align: center;
+    }
+
+    .industries h2,
+    .pricing h2 {
+      font-size: clamp(2.3rem, 4vw, 3.9rem);
+    }
+
+    .section-intro {
+      max-width: 550px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 52px;
+      text-align: left;
+    }
+
+    .industry {
+      position: relative;
+      min-height: 322px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: #fff;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .industry:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px #28316312;
+    }
+
+    .industry.saas {
+      grid-column: 2/span 1;
+      background: linear-gradient(145deg, #7650fb, #4e35e8);
+      color: #fff;
+    }
+
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #f1efff;
+      font-size: 23px;
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .industry:hover .card-icon {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .explore span {
+      display: inline-block;
+      transition: transform .25s ease;
+    }
+
+    .industry:hover .explore span {
+      transform: translateX(4px);
+    }
+
+    .card-label {
+      margin: 25px 0 6px;
+      color: #807d8f;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .industry h3 {
+      max-width: 250px;
+      margin: 0;
+      font: 700 22px/1.22 var(--display);
+      letter-spacing: -.045em;
+    }
+
+    .industry ul {
+      margin: 17px 0 50px;
+      padding: 0;
+      list-style: none;
+      color: #6d6e7b;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .industry li::before {
+      content: "✓";
+      margin-right: 8px;
+      color: #7651fa;
+      font-weight: 800;
+    }
+
+    .explore {
+      position: absolute;
+      bottom: 23px;
+      left: 26px;
+      border: 0;
+      background: transparent;
+      color: #573de8;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .explore span {
+      margin-left: 4px;
+      font-size: 17px;
+    }
+
+    .saas .card-icon {
+      background: #ffffff28;
+    }
+
+    .saas .card-label,
+    .saas ul {
+      color: #ebe8ff;
+    }
+
+    .saas li::before,
+    .saas .explore {
+      color: #fff;
+    }
+
+    /* ----- HOW IT WORKS ----- */
+    .how {
+      padding: 108px 0;
+      background: #f9faff;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .how h2 {
+      font-size: clamp(2.3rem, 4vw, 3.9rem);
+    }
+
+    .steps {
+      display: grid;
+      gap: 5px;
+      margin-top: 28px;
+    }
+
+    .step {
+      display: flex;
+      gap: 13px;
+      padding: 13px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .step:hover {
+      background: #fff;
+    }
+
+    .step.active {
+      background: #fff;
+      box-shadow: 0 6px 16px #2733530d;
+    }
+
+    .step b {
+      color: #8766fc;
+      font-size: 12px;
+    }
+
+    .step span {
+      display: grid;
+      gap: 3px;
+    }
+
+    .step strong {
+      font-size: 14px;
+    }
+
+    .step small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .workflow-card {
+      min-height: 440px;
+      padding: 23px;
+      border: 1px solid #ecebf7;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff, #f2efff);
+      box-shadow: 0 23px 35px #5838df14;
+      text-align: center;
+    }
+
+    .workflow-head {
+      display: flex;
+      justify-content: space-between;
+      color: #858293;
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .workflow-head i {
+      font-style: normal;
+    }
+
+    .voice-avatar {
+      display: grid;
+      place-items: center;
+      width: 105px;
+      height: 105px;
+      margin: 78px auto 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 5%, #b3ceff 20%, #805fff 45%, #ee4cff 66%, #6350f6 100%);
+      box-shadow: 0 0 25px #9267f5;
+      color: #fff;
+      font-size: 31px;
+      animation: pulseGlowViolet 2.6s ease-in-out infinite;
+    }
+
+    .workflow-card>b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .workflow-card>small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .waveform {
+      height: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      margin: 17px;
+    }
+
+    .waveform i {
+      width: 3px;
+      border-radius: 6px;
+      background: #7857f4;
+      transform-origin: bottom;
+      animation: barBounce 1.3s ease-in-out infinite;
+    }
+
+    .waveform i:nth-child(odd) {
+      height: 13px;
+    }
+
+    .waveform i:nth-child(even) {
+      height: 27px;
+    }
+
+    .waveform i:nth-child(1) {
+      animation-delay: -1.2s;
+    }
+
+    .waveform i:nth-child(2) {
+      animation-delay: -1.05s;
+    }
+
+    .waveform i:nth-child(3) {
+      animation-delay: -0.9s;
+    }
+
+    .waveform i:nth-child(4) {
+      animation-delay: -0.75s;
+    }
+
+    .waveform i:nth-child(5) {
+      animation-delay: -0.6s;
+    }
+
+    .waveform i:nth-child(6) {
+      animation-delay: -0.45s;
+    }
+
+    .waveform i:nth-child(7) {
+      animation-delay: -0.3s;
+    }
+
+    .waveform i:nth-child(8) {
+      animation-delay: -0.15s;
+    }
+
+    .waveform i:nth-child(9) {
+      animation-delay: 0s;
+    }
+
+    .waveform i:nth-child(10) {
+      animation-delay: -0.85s;
+    }
+
+    .waveform i:nth-child(11) {
+      animation-delay: -0.35s;
+    }
+
+    .workflow-card>button {
+      border: 0;
+      border-radius: 99px;
+      padding: 10px 18px;
+      background: #fff;
+      color: #6349e8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ----- PRICING ----- */
+    .pricing {
+      padding: 110px 0;
+      text-align: center;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 43px;
+      text-align: left;
+    }
+
+    .price-grid article {
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      transition: .25s;
+    }
+
+    .price-grid article:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px #28316312;
+    }
+
+    .price-grid article>p {
+      margin: 0;
+      color: #494955;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .price-grid h3 {
+      margin: 17px 0 4px;
+      font: 800 30px var(--display);
+    }
+
+    .price-grid h3 small {
+      color: #7a7a87;
+      font: 400 11px var(--sans);
+    }
+
+    .price-grid article>span {
+      color: #767683;
+      font-size: 11px;
+    }
+
+    .price-grid ul {
+      margin: 27px 0;
+      padding: 0;
+      list-style: none;
+      color: #646471;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .price-grid li::before {
+      content: "✓";
+      margin-right: 8px;
+      color: #7857f4;
+    }
+
+    .price-grid .dark,
+    .price-grid .white {
+      width: 100%;
+    }
+
+    .featured-price {
+      background: linear-gradient(145deg, #8c68ff, #5339ed) !important;
+      border: 0 !important;
+      color: #fff;
+    }
+
+    .featured-price article>p,
+    .featured-price>span,
+    .featured-price li {
+      color: #fff;
+    }
+
+    .featured-price {
+      position: relative;
+    }
+
+    .featured-price em {
+      float: right;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #fff;
+      color: #694df3;
+      font-size: 9px;
+      font-style: normal;
+      animation: pulseGlowViolet 2.4s ease-in-out infinite;
+    }
+
+    .featured-price:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .featured-price li::before {
+      color: #fff;
+    }
+
+    .white {
+      background: #fff;
+      color: #6648e9;
+    }
+
+    /* ----- CONTACT ----- */
+    .contact {
+      padding: 100px 0;
+      background: #202024;
+      color: #fff;
+      text-align: center;
+    }
+
+    .contact .eyebrow {
+      color: #bbb3ff;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      padding: 28px 0;
+      background: #202024;
+      color: #fff;
+      border-top: 1px solid #3a3a41;
+    }
+
+    footer .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      margin: 0;
+      color: #adaeb7;
+      font-size: 11px;
+    }
+
+    /* ----- MODAL ----- */
+    dialog {
+      width: min(440px, calc(100% - 32px));
+      padding: 38px;
+      border: 0;
+      border-radius: 19px;
+      color: var(--ink);
+      box-shadow: 0 22px 60px #0004;
+      position: relative;
+    }
+
+    dialog[open] {
+      animation: popIn .4s cubic-bezier(.2, .9, .3, 1.15);
+    }
+
+    dialog::backdrop {
+      background: #15131e88;
+      backdrop-filter: blur(4px);
+      animation: fadeIn .3s ease;
+    }
+
+    dialog h2 {
+      margin: 5px 0;
+      font: 800 31px var(--display);
+      letter-spacing: -.05em;
+    }
+
+    dialog>p:not(.eyebrow) {
+      margin: 0 0 21px;
+      color: var(--muted);
+    }
+
+    .close {
+      position: absolute;
+      top: 11px;
+      right: 15px;
+      border: 0;
+      background: none;
+      color: #555;
+      font-size: 26px;
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+      text-align: left;
+    }
+
+    form label {
+      display: grid;
+      gap: 5px;
+      color: #373742;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dfe0e9;
+      border-radius: 8px;
+      font: 400 13px var(--sans);
+      outline: none;
+    }
+
+    form input:focus,
+    form select:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px #6c4ef21f;
+    }
+
+    form .primary {
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .form-note {
+      margin: 0;
+      color: #16825e;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ----- INDUSTRY IMAGES ----- */
+    .industry-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .industry-img-placeholder {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, #f0f3ff, #e8edff);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media(max-width:850px) {
+      .links {
+        display: none;
+      }
+
+      .menu {
+        display: block;
+        margin-left: auto;
+      }
+
+      .account {
+        margin-left: 14px;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .hero-grid,
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-copy>p:not(.pill) {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-art {
+        width: 440px;
+        max-width: 100%;
+        margin: 10px auto 0;
+      }
+
+      .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .industry.saas {
+        grid-column: auto;
+      }
+
+      .how-grid {
+        gap: 40px;
+      }
+
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .metrics div:nth-child(2) {
+        border: 0;
+      }
+    }
+
+    @media(max-width:520px) {
+      .shell {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .topbar,
+      .topbar .shell {
+        height: 66px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .account .login {
+        display: none;
+      }
+
+      .dark {
+        padding: 10px 13px;
+      }
+
+      .hero {
+        padding: 52px 0;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons button {
+        width: 100%;
+      }
+
+      .hero-art {
+        height: 430px;
+      }
+
+      .phone {
+        width: 235px;
+        height: 416px;
+        border-radius: 34px;
+      }
+
+      .orb {
+        top: 95px;
+      }
+
+      .bubble {
+        font-size: 9px;
+        max-width: 120px;
+      }
+
+      .bubble.left {
+        left: -5px;
+        top: 120px;
+      }
+
+      .bubble.right {
+        right: -5px;
+        top: 238px;
+      }
+
+      .bubble.lower {
+        right: 2px;
+        bottom: 34px;
+      }
+
+      .metrics {
+        padding: 27px 0;
+      }
+
+      .industries,
+      .how,
+      .pricing {
+        padding: 75px 0;
+      }
+
+      .industry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .industry.saas {
+        grid-column: auto;
+      }
+
+      .how h2,
+      .industries h2 {
+        font-size: 2.5rem;
+      }
+
+      .price-grid {
+        margin-top: 30px;
+      }
+
+      .contact {
+        padding: 75px 0;
+      }
+
+      footer .shell {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+      }
+
+      .photo-tag {
+        top: 8px;
+        right: 4px;
+        font-size: 9px;
+        padding: 7px 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="shell">
+      <a class="logo" href="#home"><span>⌄</span>Voicet <b>AI</b></a>
+      <button class="menu" aria-label="Open menu">☰</button>
+      <div class="links">
+        <a class="active" href="#home">Home</a>
+        <a href="#industries">Industries</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="account">
+        <button class="dark js-demo">Get started</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="pill hero-load" style="--d:0s">✦ &nbsp; AI voice receptionist for every business</p>
+          <h1 class="hero-load" style="--d:.1s">Every call answered.<br><span>Every opportunity captured.</span></h1>
+          <p class="hero-load" style="--d:.22s">Voicet AI speaks naturally with your customers, qualifies enquiries, and
+            books the next step — 24
+            hours a day.</p>
+          <div class="hero-buttons hero-load" style="--d:.34s">
+            <button class="primary js-demo">Get started free <i>↗</i></button>
+            <button class="watch" id="watch">▶ &nbsp; Watch demo</button>
+          </div>
+          <div class="proof hero-load" style="--d:.44s"><span>★★★★★</span> Trusted by teams that never want to miss a
+            call</div>
+        </div>
+        <div class="hero-art hero-load" style="--d:.3s">
+          <div class="photo-tag"><span class="presence-dot"></span> A real conversation, always on</div>
+          <div class="phone">
+            <div class="notch"></div>
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=88"
+              alt="Customer service professional speaking on a smartphone in a bright modern office">
+            <div class="photo-shade"></div>
+            <div class="orb">✦</div>
+            <div class="phone-copy">
+              <small>VOICET AI · LIVE</small>
+              <strong>How can I help your customer today?</strong>
+              <div class="audio">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="bubble left">Can you schedule a<br>checkup this Friday?</div>
+          <div class="bubble right">Absolutely. I have<br>10:30 AM available.</div>
+          <div class="bubble lower">✓ Appointment confirmed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="metrics shell">
+      <div class="reveal" style="--delay:0s"><b data-count-to="24" data-suffix="/7">0/7</b><span>always available</span>
+      </div>
+      <div class="reveal" style="--delay:.08s"><b data-count-to="98" data-suffix="%">0%</b><span>calls answered</span>
+      </div>
+      <div class="reveal" style="--delay:.16s"><b data-count-to="8" data-suffix=" industries">0
+          industries</b><span>ready-to-use workflows</span></div>
+      <div class="reveal" style="--delay:.24s"><b data-count-to="1" data-suffix=" voice">0 voice</b><span>your customer
+          experience</span></div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="industries" id="industries">
+      <div class="shell">
+        <p class="eyebrow reveal">Built around your business</p>
+        <h2 class="reveal" style="--delay:.06s">One voice platform.<br><span>Every industry covered.</span></h2>
+        <p class="section-intro reveal" style="--delay:.12s">Choose an industry and Voicet AI adapts the conversation,
+          booking flow, and
+          follow-up for your customers.</p>
+        <div class="industry-grid">
+          <article class="industry dental reveal-scale" style="--delay:0.00s">
+            <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=600&q=80"
+              alt="Dental clinic" class="industry-img">
+            <div class="card-icon">🦷</div>
+            <p class="card-label">Dental Clinics</p>
+            <h3>Turn patient calls into healthier schedules.</h3>
+            <ul>
+              <li>Free checkup booking</li>
+              <li>Appointment scheduling</li>
+              <li>Treatment inquiry</li>
+            </ul>
+            <button class="explore js-demo">Explore dental AI <span>→</span></button>
+          </article>
+          <article class="industry hospital reveal-scale" style="--delay:0.08s">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
+              alt="Hospital" class="industry-img">
+            <div class="card-icon">🏥</div>
+            <p class="card-label">Hospitals / Labs</p>
+            <h3>Give patients a helpful first response.</h3>
+            <ul>
+              <li>Doctor consultation booking</li>
+              <li>Lab test scheduling</li>
+              <li>Patient triage support</li>
+            </ul>
+            <button class="explore js-demo">Explore healthcare AI <span>→</span></button>
+          </article>
+          <article class="industry salon reveal-scale" style="--delay:0.16s">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80"
+              alt="Salon" class="industry-img">
+            <div class="card-icon">💇</div>
+            <p class="card-label">Salons &amp; Spas</p>
+            <h3>Make every guest feel expected.</h3>
+            <ul>
+              <li>Service selection</li>
+              <li>Stylist booking</li>
+              <li>Time slot scheduling</li>
+            </ul>
+            <button class="explore js-demo">Explore salon AI <span>→</span></button>
+          </article>
+          <article class="industry estate reveal-scale" style="--delay:0.00s">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80"
+              alt="Real estate" class="industry-img">
+            <div class="card-icon">🏠</div>
+            <p class="card-label">Real Estate Agencies</p>
+            <h3>Qualify leads before they go cold.</h3>
+            <ul>
+              <li>Property inquiry handling</li>
+              <li>Viewing appointment booking</li>
+              <li>Lead qualification</li>
+            </ul>
+            <button class="explore js-demo">Explore real estate AI <span>→</span></button>
+          </article>
+          <article class="industry auto reveal-scale" style="--delay:0.08s">
+            <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=600&q=80"
+              alt="Auto repair" class="industry-img">
+            <div class="card-icon">🚗</div>
+            <p class="card-label">Car Services / Mechanics</p>
+            <h3>Keep the workshop calendar moving.</h3>
+            <ul>
+              <li>Vehicle issue reporting</li>
+              <li>Service booking</li>
+              <li>Repair scheduling</li>
+            </ul>
+            <button class="explore js-demo">Explore auto AI <span>→</span></button>
+          </article>
+          <article class="industry school reveal-scale" style="--delay:0.16s">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80"
+              alt="School" class="industry-img">
+            <div class="card-icon">🎓</div>
+            <p class="card-label">Schools / Training Centres</p>
+            <h3>Guide every learner to their next step.</h3>
+            <ul>
+              <li>Course inquiries</li>
+              <li>Enrollment booking</li>
+              <li>Class scheduling</li>
+            </ul>
+            <button class="explore js-demo">Explore education AI <span>→</span></button>
+          </article>
+          <article class="industry hotel reveal-scale" style="--delay:0.00s">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80"
+              alt="Hotel" class="industry-img">
+            <div class="card-icon">🏨</div>
+            <p class="card-label">Hotels &amp; Resorts</p>
+            <h3>Welcome every guest before they arrive.</h3>
+            <ul>
+              <li>Room availability inquiries</li>
+              <li>Reservation assistance</li>
+              <li>Guest service requests</li>
+            </ul>
+            <button class="explore js-demo">Explore hotel AI <span>→</span></button>
+          </article>
+          <article class="industry saas reveal-scale" style="--delay:0.08s">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+              alt="SaaS" class="industry-img" style="filter:brightness(0.7)">
+            <div class="card-icon">💼</div>
+            <p class="card-label">SaaS Companies</p>
+            <h3>Let your pipeline work after hours.</h3>
+            <ul>
+              <li>Demo booking system</li>
+              <li>Lead qualification</li>
+              <li>Sales pipeline automation</li>
+            </ul>
+            <button class="explore js-demo">Explore SaaS AI <span>→</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+      <div class="shell how-grid">
+        <div>
+          <p class="eyebrow reveal">How it works</p>
+          <h2 class="reveal" style="--delay:.06s">Your AI voice comes to life in four simple steps.</h2>
+          <p class="section-intro reveal" style="--delay:.12s">No complex call flows. Start with your business
+            information and build on it
+            whenever you need.</p>
+          <div class="steps">
+            <button class="step active reveal" style="--delay:.16s">
+              <b>01</b>
+              <span><strong>Choose your voice &amp; style</strong><small>Pick a natural voice and set the
+                  right tone for your customers.</small></span>
+            </button>
+            <button class="step reveal" style="--delay:.22s">
+              <b>02</b>
+              <span><strong>Train with your content</strong><small>Share services, FAQs, schedules, and
+                  policies.</small></span>
+            </button>
+            <button class="step reveal" style="--delay:.28s">
+              <b>03</b>
+              <span><strong>Connect your calendar</strong><small>Give your AI access to the next available
+                  booking slot.</small></span>
+            </button>
+            <button class="step reveal" style="--delay:.34s">
+              <b>04</b>
+              <span><strong>Manage and improve</strong><small>Review every conversation in one simple
+                  dashboard.</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="workflow-card reveal-scale" style="--delay:.1s">
+          <div class="workflow-head"><span>My Voicet project</span><i>•••</i></div>
+          <div class="voice-avatar">✦</div>
+          <b>Olivia · Warm &amp; professional</b>
+          <small>Voice profile selected</small>
+          <div class="waveform">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <button>▶ Preview voice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing shell" id="pricing">
+      <p class="eyebrow reveal">Flexible as you grow</p>
+      <h2 class="reveal" style="--delay:.06s">Simple pricing for every conversation.</h2>
+      <div class="price-grid">
+        <article class="reveal-scale" style="--delay:.1s">
+          <p>Starter</p>
+          <h3>$49 <small>/ month</small></h3>
+          <span>For small teams getting started</span>
+          <ul>
+            <li>1 voice agent</li>
+            <li>500 minutes included</li>
+            <li>Appointment booking</li>
+          </ul>
+          <button class="dark js-demo">Get started ↗</button>
+        </article>
+        <article class="featured-price reveal-scale" style="--delay:.18s">
+          <p>Growth <em>Most popular</em></p>
+          <h3>$169 <small>/ month</small></h3>
+          <span>For growing customer teams</span>
+          <ul>
+            <li>3 voice agents</li>
+            <li>2,500 minutes included</li>
+            <li>CRM and calendar integrations</li>
+          </ul>
+          <button class="white js-demo">Get started ↗</button>
+        </article>
+        <article class="reveal-scale" style="--delay:.26s">
+          <p>Business</p>
+          <h3>Let’s talk</h3>
+          <span>For higher-volume operations</span>
+          <ul>
+            <li>Unlimited voice agents</li>
+            <li>Custom workflows</li>
+            <li>Dedicated success support</li>
+          </ul>
+          <button class="dark js-demo">Contact us ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="shell">
+        <p class="eyebrow reveal">Ready for fewer missed calls?</p>
+        <h2 class="reveal" style="--delay:.06s">Let your best customer experience<br><span>start with “hello.”</span>
+        </h2>
+        <button class="primary js-demo reveal-scale" style="--delay:.14s">Book your free demo <i>↗</i></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <a class="logo" href="#home"><span>⌄</span>Voicet <b>AI</b></a>
+      <p>© 2026 Voicet AI. Every call, brilliantly handled.</p>
+    </div>
+  </footer>
+
+  <dialog id="demoModal">
+    <button class="close" aria-label="Close">×</button>
+    <p class="eyebrow">A tailored walkthrough</p>
+    <h2>Book a free demo</h2>
+    <p>Tell us where you want Voicet AI to help, and we’ll prepare a custom call experience.</p>
+    <form id="demoForm">
+      <label>Full name<input required placeholder="Your name"></label>
+      <label>Work email<input type="email" required placeholder="you@company.com"></label>
+      <label>Industry<select required>
+          <option value="">Choose your industry</option>
+          <option>Dental clinic</option>
+          <option>Hospital / lab</option>
+          <option>Salon / spa</option>
+          <option>Real estate</option>
+          <option>Car service</option>
+          <option>School / training centre</option>
+          <option>Hotel / resort</option>
+          <option>SaaS company</option>
+        </select></label>
+      <button class="primary" type="submit">Request demo ↗</button>
+      <p class="form-note"></p>
+    </form>
+  </dialog>
+
+  <script>
+    // ----- HEADER SCROLL STATE -----
+    const topbar = document.querySelector('.topbar');
+    const onScroll = () => {
+      topbar.classList.toggle('scrolled', window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ----- SCROLL REVEAL -----
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealTargets = document.querySelectorAll('.reveal, .reveal-scale');
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('in-view'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    }
+
+    // ----- METRIC COUNT-UP -----
+    const counters = document.querySelectorAll('[data-count-to]');
+
+    const animateCount = (el) => {
+      const target = parseInt(el.dataset.countTo, 10);
+      const suffix = el.dataset.suffix || '';
+      if (prefersReducedMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
+      const duration = 1100;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    if (counters.length && 'IntersectionObserver' in window) {
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            countObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach((el) => countObserver.observe(el));
+    } else {
+      counters.forEach(animateCount);
+    }
+
+    // ----- MODAL -----
+    const homeDemo = document.getElementById('demoModal');
+
+    document.querySelectorAll('.js-demo').forEach((button) => {
+      button.addEventListener('click', () => homeDemo.showModal());
+    });
+
+    document.querySelector('.close')?.addEventListener('click', () => homeDemo.close());
+
+    homeDemo?.addEventListener('click', (event) => {
+      if (event.target === homeDemo) homeDemo.close();
+    });
+
+    document.getElementById('watch')?.addEventListener('click', () => homeDemo.showModal());
+
+    document.getElementById('demoForm')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.currentTarget.querySelector('.form-note').textContent =
+        'Thanks — we’ll contact you to arrange your demo.';
+      event.currentTarget.reset();
+    });
+
+    // ----- STEPS -----
+    document.querySelectorAll('.step').forEach((step) => {
+      step.addEventListener('click', () => {
+        document.querySelectorAll('.step').forEach((item) => item.classList.remove('active'));
+        step.classList.add('active');
+      });
+    });
+
+    // ----- MOBILE MENU -----
+    document.querySelector('.menu')?.addEventListener('click', () => {
+      const links = document.querySelector('.links');
+      if (links.style.display === 'flex') {
+        links.style.display = 'none';
+      } else {
+        links.style.display = 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '66px';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = '#fff';
+        links.style.padding = '20px';
+        links.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)';
+        links.style.borderBottom = '1px solid #eee';
+      }
+    });
+
+    // Reset mobile menu on resize
+    window.addEventListener('resize', () => {
+      const links = document.querySelector('.links');
+      if (window.innerWidth > 850) {
+        links.style.display = 'flex';
+        links.style.flexDirection = 'row';
+        links.style.position = 'static';
+        links.style.padding = '0';
+        links.style.boxShadow = 'none';
+        links.style.borderBottom = '0';
+      } else {
+        links.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>

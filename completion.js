@@ -1,0 +1,13 @@
+const bookingModal = document.getElementById('bookingModal');
+const loginModal = document.getElementById('loginModal');
+const signupModal = document.getElementById('signupModal');
+const show = (modal) => modal?.showModal();
+document.querySelector('.login')?.addEventListener('click', (event) => { event.preventDefault(); show(loginModal); });
+document.querySelector('.button-head')?.addEventListener('click', (event) => { event.preventDefault(); show(bookingModal); });
+document.querySelectorAll('.js-book').forEach((button) => button.addEventListener('click', () => { document.getElementById('demoModal')?.close(); show(bookingModal); }));
+document.querySelector('.open-signup')?.addEventListener('click', () => { loginModal.close(); show(signupModal); });
+document.querySelector('.open-login')?.addEventListener('click', () => { signupModal.close(); show(loginModal); });
+document.querySelectorAll('.form-dialog .dialog-close').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+document.querySelectorAll('.form-dialog').forEach((modal) => modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); }));
+document.querySelectorAll('.account-form').forEach((form) => form.addEventListener('submit', (event) => { event.preventDefault(); const message = form.querySelector('.form-message'); if (message) message.textContent = 'Thanks — we’ll be in touch shortly.'; else form.closest('dialog').close(); }));
+document.getElementById('contactForm')?.addEventListener('submit', (event) => { event.preventDefault(); event.currentTarget.querySelector('.form-message').textContent = 'Thank you — your message has been sent.'; event.currentTarget.reset(); });
